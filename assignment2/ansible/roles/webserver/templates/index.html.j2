@@ -1,0 +1,13 @@
+<!doctype html>
+<html>
+  <head>
+    <title>{{ site_title }}</title>
+  </head>
+  <body>
+    <h1>{{ site_title }}</h1>
+    <p>Configuration managed by Ansible.</p>
+    <p>Distribution: {{ ansible_facts['distribution'] }}</p>
+    <p>Served by: {{ app_user }} on port {{ app_port }}</p>
+    <p>Build: {{ build_tag }}</p>
+  </body>
+</html>

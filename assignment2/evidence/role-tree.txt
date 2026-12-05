@@ -1,0 +1,10 @@
+roles/webserver/README.md
+roles/webserver/defaults/main.yml
+roles/webserver/handlers/main.yml
+roles/webserver/meta/main.yml
+roles/webserver/tasks/main.yml
+roles/webserver/templates/acs730-web.service.j2
+roles/webserver/templates/index.html.j2
+roles/webserver/tests/inventory
+roles/webserver/tests/test.yml
+roles/webserver/vars/main.yml
