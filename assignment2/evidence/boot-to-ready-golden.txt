@@ -1,0 +1,18 @@
+Instance ID: i-06054130f863da084
+Start time: 1796505568
+Public IP: 50.17.94.134
+Golden AMI: 20 seconds
+===== Rendered web page =====
+<!doctype html>
+<html>
+  <head>
+    <title>ACS730 Assignment 2</title>
+  </head>
+  <body>
+    <h1>ACS730 Assignment 2</h1>
+    <p>Configuration managed by Ansible.</p>
+    <p>Distribution: Amazon</p>
+    <p>Served by: acs730web on port 80</p>
+    <p>Build: golden-ami</p>
+  </body>
+</html>
