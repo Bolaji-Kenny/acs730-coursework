@@ -1,0 +1,62 @@
+{
+    "Images": [
+        {
+            "PlatformDetails": "Linux/UNIX",
+            "UsageOperation": "RunInstances",
+            "BlockDeviceMappings": [
+                {
+                    "Ebs": {
+                        "DeleteOnTermination": true,
+                        "Iops": 3000,
+                        "SnapshotId": "snap-00af072eeef3a8e45",
+                        "VolumeSize": 8,
+                        "VolumeType": "gp3",
+                        "Throughput": 125,
+                        "Encrypted": false
+                    },
+                    "DeviceName": "/dev/xvda"
+                }
+            ],
+            "EnaSupport": true,
+            "Hypervisor": "xen",
+            "Name": "acs730-assignment2-web-20261205-205045",
+            "RootDeviceName": "/dev/xvda",
+            "RootDeviceType": "ebs",
+            "SriovNetSupport": "simple",
+            "Tags": [
+                {
+                    "Key": "Project",
+                    "Value": "acs730"
+                },
+                {
+                    "Key": "Lab",
+                    "Value": "assignment2"
+                },
+                {
+                    "Key": "Name",
+                    "Value": "acs730-assignment2-web-20261205-205045"
+                },
+                {
+                    "Key": "Role",
+                    "Value": "web"
+                }
+            ],
+            "VirtualizationType": "hvm",
+            "BootMode": "uefi-preferred",
+            "ImdsSupport": "v2.0",
+            "SourceInstanceId": "i-0fae282b848fb3ffd",
+            "DeregistrationProtection": "disabled",
+            "SourceImageId": "ami-0703bfb5ad27af657",
+            "SourceImageRegion": "us-east-1",
+            "FreeTierEligible": true,
+            "ImageId": "ami-0aaf5774b4f829300",
+            "ImageLocation": "224364172046/acs730-assignment2-web-20261205-205045",
+            "State": "available",
+            "OwnerId": "224364172046",
+            "CreationDate": "2026-12-05T20:52:10.000Z",
+            "Public": false,
+            "Architecture": "x86_64",
+            "ImageType": "machine"
+        }
+    ]
+}

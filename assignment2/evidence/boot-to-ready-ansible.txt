@@ -1,0 +1,48 @@
+Instance ID: i-011ca51542d08f57a
+Start time: 1796505399
+Public IP: 54.175.25.41
+[WARNING]: Collection amazon.aws does not support Ansible version 2.15.3
+[DEPRECATION WARNING]: The 'tags' host variable is deprecated. Use 'ec2_tags' 
+instead. This feature will be removed from amazon.aws in a release after 
+2026-12-01. Deprecation warnings can be disabled by setting 
+deprecation_warnings=False in ansible.cfg.
+i-011ca51542d08f57a | SUCCESS => {
+    "changed": false,
+    "ping": "pong"
+}
+[WARNING]: Collection amazon.aws does not support Ansible version 2.15.3
+[DEPRECATION WARNING]: The 'tags' host variable is deprecated. Use 'ec2_tags' 
+instead. This feature will be removed from amazon.aws in a release after 
+2026-12-01. Deprecation warnings can be disabled by setting 
+deprecation_warnings=False in ansible.cfg.
+
+PLAY [Configure ACS730 Assignment 2 web servers] *******************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [i-011ca51542d08f57a]
+
+TASK [webserver : Install application packages] ********************************
+ok: [i-011ca51542d08f57a]
+
+TASK [webserver : Create the unprivileged service account] *********************
+changed: [i-011ca51542d08f57a]
+
+TASK [webserver : Create the application directory] ****************************
+changed: [i-011ca51542d08f57a]
+
+TASK [webserver : Render the landing page from a template] *********************
+changed: [i-011ca51542d08f57a]
+
+TASK [webserver : Install the systemd service] *********************************
+changed: [i-011ca51542d08f57a]
+
+TASK [webserver : Enable and start the web service] ****************************
+changed: [i-011ca51542d08f57a]
+
+RUNNING HANDLER [webserver : Restart acs730-web] *******************************
+changed: [i-011ca51542d08f57a]
+
+PLAY RECAP *********************************************************************
+i-011ca51542d08f57a        : ok=8    changed=6    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+
+Ansible converge: 77 seconds

@@ -1,0 +1,20 @@
+
+== EC2 instances
+   i-01183a05d47b447cd  running  t3.medium  acs730-workstation   (your workstation -- keep this)
+
+== Your AMIs (and their snapshots)
+
+== Unattached EBS volumes
+
+== Snapshots you own
+
+== Non-default security groups
+   sg-09d56df46eb3525f4  launch-wizard-1
+      -> aws ec2 delete-security-group --group-id sg-09d56df46eb3525f4
+
+== Terraform state files that still track resources
+   ./midterm-practice/terraform/terraform.tfstate  tracks 1 resource(s)
+      -> cd ./midterm-practice/terraform && terraform destroy
+
+Review the items above. This script deleted nothing.
+
