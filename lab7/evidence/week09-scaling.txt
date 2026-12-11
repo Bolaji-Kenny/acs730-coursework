@@ -1,0 +1,7 @@
+NAME                          READY   UP-TO-DATE   AVAILABLE   AGE     CONTAINERS   IMAGES           SELECTOR
+deployment.apps/acs730-lab4   3/3     3            3           4m48s   lab4         acs730-lab4:v1   app=acs730-lab4
+
+NAME                              READY   STATUS    RESTARTS   AGE     IP           NODE                   NOMINATED NODE   READINESS GATES
+pod/acs730-lab4-d94b6f8b8-7lgw7   1/1     Running   0          4m48s   10.244.0.6   acs730-control-plane   <none>           <none>
+pod/acs730-lab4-d94b6f8b8-9bpzt   1/1     Running   0          47s     10.244.0.7   acs730-control-plane   <none>           <none>
+pod/acs730-lab4-d94b6f8b8-rzzwn   1/1     Running   0          4m48s   10.244.0.5   acs730-control-plane   <none>           <none>
