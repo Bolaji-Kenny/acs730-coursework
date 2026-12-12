@@ -1,0 +1,47 @@
+=== Deployer identity ===
+ATTRIBUTE                                           VALUE
+Username                                            system:serviceaccount:lab7:deployer
+UID                                                 e1dca5ba-5a8c-4516-a733-96da5000a080
+Groups                                              [system:serviceaccounts system:serviceaccounts:lab7 system:authenticated]
+Extra: authentication.kubernetes.io/credential-id   [JTI=42cd09c8-f1d1-4949-a628-4d1f9d9f2162]
+
+=== Rollback to healthy revision 3 ===
+deployment.apps/acs730-lab4 rolled back
+
+=== Verify successful recovery ===
+Waiting for deployment "acs730-lab4" rollout to finish: 1 old replicas are pending termination...
+deployment "acs730-lab4" successfully rolled out
+
+=== Deployment and pods after rollback ===
+NAME                          READY   UP-TO-DATE   AVAILABLE   AGE    CONTAINERS   IMAGES                                                 SELECTOR
+deployment.apps/acs730-lab4   2/2     2            2           119m   lab4         acs730-lab4:c6390b720438ccd219045d3c3de187cd17b17ef1   app=acs730-lab4
+
+NAME                               READY   STATUS        RESTARTS   AGE   IP            NODE                   NOMINATED NODE   READINESS GATES
+pod/acs730-lab4-67bff7669d-2jczm   1/1     Running       0          13m   10.244.0.12   acs730-control-plane   <none>           <none>
+pod/acs730-lab4-67bff7669d-nnh5t   1/1     Running       0          13m   10.244.0.11   acs730-control-plane   <none>           <none>
+pod/acs730-lab4-bd5965ccc-wwqrs    0/1     Terminating   0          13m   10.244.0.13   acs730-control-plane   <none>           <none>
+
+NAME                                     DESIRED   CURRENT   READY   AGE    CONTAINERS   IMAGES                                                 SELECTOR
+replicaset.apps/acs730-lab4-67bff7669d   2         2         2       13m    lab4         acs730-lab4:c6390b720438ccd219045d3c3de187cd17b17ef1   app=acs730-lab4,pod-template-hash=67bff7669d
+replicaset.apps/acs730-lab4-7797974465   0         0         0       20m    lab4         acs730-lab4:a9dc68face07e512bf584f63f4805dca9c141c24   app=acs730-lab4,pod-template-hash=7797974465
+replicaset.apps/acs730-lab4-8cc9b597f    0         0         0       13m    lab4         acs730-lab4:07f50d32767af8993e9f60b7335f2821e3150fb0   app=acs730-lab4,pod-template-hash=8cc9b597f
+replicaset.apps/acs730-lab4-bd5965ccc    0         0         0       13m    lab4         acs730-lab4:07f50d32767af8993e9f60b7335f2821e3150fb0   app=acs730-lab4,pod-template-hash=bd5965ccc
+replicaset.apps/acs730-lab4-d94b6f8b8    0         0         0       119m   lab4         acs730-lab4:v1                                         app=acs730-lab4,pod-template-hash=d94b6f8b8
+
+=== Rollout history ===
+deployment.apps/acs730-lab4 
+REVISION  CHANGE-CAUSE
+1         <none>
+2         <none>
+4         <none>
+5         <none>
+6         <none>
+
+
+=== Application response ===
+{"message":"Hello from ACS730 Lab 4"}
+
+
+=== Health check ===
+{"status":"ok"}
+

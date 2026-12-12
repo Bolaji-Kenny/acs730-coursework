@@ -1,0 +1,12 @@
+NAME                              READY   STATUS    RESTARTS   AGE
+pod/acs730-lab4-d94b6f8b8-9bpzt   1/1     Running   0          69m
+pod/acs730-lab4-d94b6f8b8-rzzwn   1/1     Running   0          73m
+
+NAME                  TYPE       CLUSTER-IP      EXTERNAL-IP   PORT(S)          AGE
+service/acs730-lab4   NodePort   10.96.252.168   <none>        8000:30080/TCP   73m
+
+NAME                          READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/acs730-lab4   2/2     2            2           73m
+
+NAME                                    DESIRED   CURRENT   READY   AGE
+replicaset.apps/acs730-lab4-d94b6f8b8   2         2         2       73m

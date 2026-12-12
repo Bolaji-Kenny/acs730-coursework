@@ -1,0 +1,19 @@
+deployment "acs730-lab4" successfully rolled out
+NAME                          READY   UP-TO-DATE   AVAILABLE   AGE    CONTAINERS   IMAGES                                                 SELECTOR
+deployment.apps/acs730-lab4   2/2     2            2           103m   lab4         acs730-lab4:a9dc68face07e512bf584f63f4805dca9c141c24   app=acs730-lab4
+
+NAME                               READY   STATUS    RESTARTS   AGE     IP            NODE                   NOMINATED NODE   READINESS GATES
+pod/acs730-lab4-7797974465-gz65p   1/1     Running   0          4m43s   10.244.0.9    acs730-control-plane   <none>           <none>
+pod/acs730-lab4-7797974465-rxljs   1/1     Running   0          4m38s   10.244.0.10   acs730-control-plane   <none>           <none>
+
+NAME                  TYPE       CLUSTER-IP      EXTERNAL-IP   PORT(S)          AGE    SELECTOR
+service/acs730-lab4   NodePort   10.96.252.168   <none>        8000:30080/TCP   103m   app=acs730-lab4
+deployment.apps/acs730-lab4 
+REVISION  CHANGE-CAUSE
+1         <none>
+2         <none>
+
+{"message":"Hello from ACS730 Lab 4"}
+
+{"status":"ok"}
+

@@ -1,0 +1,19 @@
+=== RBAC Resources ===
+NAME                      SECRETS   AGE
+serviceaccount/default    0         90m
+serviceaccount/deployer   0         87s
+
+NAME                                      CREATED AT
+role.rbac.authorization.k8s.io/deployer   2026-12-11T23:12:14Z
+
+NAME                                             ROLE            AGE
+rolebinding.rbac.authorization.k8s.io/deployer   Role/deployer   87s
+
+=== Allowed: Patch deployments in lab7 ===
+yes
+
+=== Denied: Delete secrets ===
+no
+
+=== Denied: Patch deployments in default ===
+no

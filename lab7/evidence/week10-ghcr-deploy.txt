@@ -1,0 +1,31 @@
+=== Deployer identity ===
+ATTRIBUTE                                           VALUE
+Username                                            system:serviceaccount:lab7:deployer
+UID                                                 e1dca5ba-5a8c-4516-a733-96da5000a080
+Groups                                              [system:serviceaccounts system:serviceaccounts:lab7 system:authenticated]
+Extra: authentication.kubernetes.io/credential-id   [JTI=42cd09c8-f1d1-4949-a628-4d1f9d9f2162]
+
+=== GHCR deployment status ===
+deployment "acs730-lab4" successfully rolled out
+
+=== Deployment, pods and service ===
+NAME                          READY   UP-TO-DATE   AVAILABLE   AGE    CONTAINERS   IMAGES                                                                                 SELECTOR
+deployment.apps/acs730-lab4   2/2     2            2           147m   lab4         ghcr.io/bolaji-kenny/acs730-coursework/lab4:74bacb5bcea4f3c223c661944b762dd53dd75c5c   app=acs730-lab4
+
+NAME                               READY   STATUS    RESTARTS   AGE   IP            NODE                   NOMINATED NODE   READINESS GATES
+pod/acs730-lab4-554fbbb4c4-gp996   1/1     Running   0          65s   10.244.0.15   acs730-control-plane   <none>           <none>
+pod/acs730-lab4-554fbbb4c4-qp6sg   1/1     Running   0          71s   10.244.0.14   acs730-control-plane   <none>           <none>
+
+NAME                  TYPE       CLUSTER-IP      EXTERNAL-IP   PORT(S)          AGE    SELECTOR
+service/acs730-lab4   NodePort   10.96.252.168   <none>        8000:30080/TCP   147m   app=acs730-lab4
+
+=== Deployed container image ===
+ghcr.io/bolaji-kenny/acs730-coursework/lab4:74bacb5bcea4f3c223c661944b762dd53dd75c5c
+
+=== Application response ===
+{"message":"Hello from ACS730 Lab 4"}
+
+
+=== Health check ===
+{"status":"ok"}
+

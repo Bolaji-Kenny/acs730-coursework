@@ -1,0 +1,65 @@
+name: Lab 7 Kubernetes Deploy
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'lab4/**'
+      - 'lab7/**'
+      - '.github/workflows/lab7-deploy.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lab7-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: [self-hosted, linux, x64]
+    timeout-minutes: 10
+
+    env:
+      KUBECONFIG: /home/ec2-user/.kube/lab7-deployer.config
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify deployer identity
+        run: |
+          kubectl auth whoami
+          kubectl auth can-i patch deployments -n lab7
+
+      - name: Build Docker image
+        run: |
+          docker build -t acs730-lab4:${GITHUB_SHA} lab4/
+
+      - name: Load image into kind
+        run: |
+          kind load docker-image \
+            acs730-lab4:${GITHUB_SHA} \
+            --name acs730
+
+      - name: Update Kubernetes deployment
+        run: |
+          kubectl -n lab7 set image \
+            deployment/acs730-lab4 \
+            lab4=acs730-lab4:${GITHUB_SHA}
+
+      - name: Verify rollout
+        run: |
+          kubectl -n lab7 rollout status \
+            deployment/acs730-lab4 \
+            --timeout=120s
+
+      - name: Verify application
+        run: |
+          kubectl -n lab7 get deployment,pods,svc
+          curl -fsS http://localhost:30080/
+          echo
+          curl -fsS http://localhost:30080/health
+          echo
