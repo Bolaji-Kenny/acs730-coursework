@@ -1,0 +1,12 @@
+=== GHCR image pull ===
+74bacb5bcea4f3c223c661944b762dd53dd75c5c: Pulling from bolaji-kenny/acs730-coursework/lab4
+Digest: sha256:fca8e253b01e8924945542fa8e62f9bb89fa59aeba6aaacdfbac87de3d86567f
+Status: Image is up to date for ghcr.io/bolaji-kenny/acs730-coursework/lab4:74bacb5bcea4f3c223c661944b762dd53dd75c5c
+ghcr.io/bolaji-kenny/acs730-coursework/lab4:74bacb5bcea4f3c223c661944b762dd53dd75c5c
+
+=== Local registry image ===
+REPOSITORY                                    TAG                                        IMAGE ID       CREATED       SIZE
+ghcr.io/bolaji-kenny/acs730-coursework/lab4   74bacb5bcea4f3c223c661944b762dd53dd75c5c   7ddb71d530bc   2 weeks ago   141MB
+
+=== Image digest ===
+["ghcr.io/bolaji-kenny/acs730-coursework/lab4@sha256:fca8e253b01e8924945542fa8e62f9bb89fa59aeba6aaacdfbac87de3d86567f"]
