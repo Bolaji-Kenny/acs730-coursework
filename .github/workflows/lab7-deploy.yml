@@ -4,7 +4,6 @@ on:
   push:
     branches:
       - main
-      - lab7
     paths:
       - 'lab4/**'
       - 'lab7/**'
@@ -50,10 +49,6 @@ jobs:
           kubectl -n lab7 set image \
             deployment/acs730-lab4 \
             lab4=acs730-lab4:${GITHUB_SHA}
-
-      - name: Inject invalid readiness probe
-        run: |
-          kubectl -n lab7 patch deployment acs730-lab4 --type=strategic -p '{"spec":{"template":{"spec":{"containers":[{"name":"lab4","readinessProbe":{"httpGet":{"path":"/invalid-health"}}}]}}}}'
 
       - name: Verify rollout
         run: |
