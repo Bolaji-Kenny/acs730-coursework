@@ -1,0 +1,15 @@
+=== Deployer identity ===
+ATTRIBUTE                                           VALUE
+Username                                            system:serviceaccount:lab7:deployer
+UID                                                 e1dca5ba-5a8c-4516-a733-96da5000a080
+Groups                                              [system:serviceaccounts system:serviceaccounts:lab7 system:authenticated]
+Extra: authentication.kubernetes.io/credential-id   [JTI=42cd09c8-f1d1-4949-a628-4d1f9d9f2162]
+
+=== Allowed deployment update ===
+yes
+
+=== Denied secret access ===
+no
+
+=== Denied cluster-wide access ===
+no

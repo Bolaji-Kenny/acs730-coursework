@@ -1,0 +1,83 @@
+=== Failed deployment ===
+NAME                          READY   UP-TO-DATE   AVAILABLE   AGE    CONTAINERS   IMAGES                                                 SELECTOR
+deployment.apps/acs730-lab4   2/2     1            2           116m   lab4         acs730-lab4:07f50d32767af8993e9f60b7335f2821e3150fb0   app=acs730-lab4
+
+NAME                               READY   STATUS    RESTARTS   AGE   IP            NODE                   NOMINATED NODE   READINESS GATES
+pod/acs730-lab4-67bff7669d-2jczm   1/1     Running   0          11m   10.244.0.12   acs730-control-plane   <none>           <none>
+pod/acs730-lab4-67bff7669d-nnh5t   1/1     Running   0          11m   10.244.0.11   acs730-control-plane   <none>           <none>
+pod/acs730-lab4-bd5965ccc-wwqrs    0/1     Running   0          10m   10.244.0.13   acs730-control-plane   <none>           <none>
+
+NAME                                     DESIRED   CURRENT   READY   AGE    CONTAINERS   IMAGES                                                 SELECTOR
+replicaset.apps/acs730-lab4-67bff7669d   2         2         2       11m    lab4         acs730-lab4:c6390b720438ccd219045d3c3de187cd17b17ef1   app=acs730-lab4,pod-template-hash=67bff7669d
+replicaset.apps/acs730-lab4-7797974465   0         0         0       17m    lab4         acs730-lab4:a9dc68face07e512bf584f63f4805dca9c141c24   app=acs730-lab4,pod-template-hash=7797974465
+replicaset.apps/acs730-lab4-8cc9b597f    0         0         0       10m    lab4         acs730-lab4:07f50d32767af8993e9f60b7335f2821e3150fb0   app=acs730-lab4,pod-template-hash=8cc9b597f
+replicaset.apps/acs730-lab4-bd5965ccc    1         1         0       10m    lab4         acs730-lab4:07f50d32767af8993e9f60b7335f2821e3150fb0   app=acs730-lab4,pod-template-hash=bd5965ccc
+replicaset.apps/acs730-lab4-d94b6f8b8    0         0         0       116m   lab4         acs730-lab4:v1                                         app=acs730-lab4,pod-template-hash=d94b6f8b8
+
+=== Rollout history ===
+deployment.apps/acs730-lab4 
+REVISION  CHANGE-CAUSE
+1         <none>
+2         <none>
+3         <none>
+4         <none>
+5         <none>
+
+
+=== Deployment details ===
+Name:                   acs730-lab4
+Namespace:              lab7
+CreationTimestamp:      Fri, 11 Dec 2026 21:42:53 +0000
+Labels:                 <none>
+Annotations:            deployment.kubernetes.io/revision: 5
+Selector:               app=acs730-lab4
+Replicas:               2 desired | 1 updated | 3 total | 2 available | 1 unavailable
+StrategyType:           RollingUpdate
+MinReadySeconds:        0
+RollingUpdateStrategy:  25% max unavailable, 25% max surge
+Pod Template:
+  Labels:  app=acs730-lab4
+  Containers:
+   lab4:
+    Image:      acs730-lab4:07f50d32767af8993e9f60b7335f2821e3150fb0
+    Port:       8000/TCP
+    Host Port:  0/TCP
+    Limits:
+      cpu:     250m
+      memory:  128Mi
+    Requests:
+      cpu:      100m
+      memory:   64Mi
+    Liveness:   http-get http://:8000/health delay=10s timeout=1s period=10s #success=1 #failure=3
+    Readiness:  http-get http://:8000/invalid-health delay=3s timeout=1s period=5s #success=1 #failure=3
+    Environment Variables from:
+      lab4-config  ConfigMap  Optional: false
+      lab4-secret  Secret     Optional: false
+    Environment:   <none>
+    Mounts:        <none>
+  Volumes:         <none>
+  Node-Selectors:  <none>
+  Tolerations:     <none>
+Conditions:
+  Type           Status  Reason
+  ----           ------  ------
+  Available      True    MinimumReplicasAvailable
+  Progressing    False   ProgressDeadlineExceeded
+OldReplicaSets:  acs730-lab4-d94b6f8b8 (0/0 replicas created), acs730-lab4-7797974465 (0/0 replicas created), acs730-lab4-67bff7669d (2/2 replicas created), acs730-lab4-8cc9b597f (0/0 replicas created)
+NewReplicaSet:   acs730-lab4-bd5965ccc (1/1 replicas created)
+Events:
+  Type    Reason             Age                From                   Message
+  ----    ------             ----               ----                   -------
+  Normal  ScalingReplicaSet  17m                deployment-controller  Scaled up replica set acs730-lab4-7797974465 to 1
+  Normal  ScalingReplicaSet  17m                deployment-controller  Scaled down replica set acs730-lab4-d94b6f8b8 to 1 from 2
+  Normal  ScalingReplicaSet  17m                deployment-controller  Scaled up replica set acs730-lab4-7797974465 to 2 from 1
+  Normal  ScalingReplicaSet  17m                deployment-controller  Scaled down replica set acs730-lab4-d94b6f8b8 to 0 from 1
+  Normal  ScalingReplicaSet  11m                deployment-controller  Scaled up replica set acs730-lab4-67bff7669d to 1
+  Normal  ScalingReplicaSet  11m                deployment-controller  Scaled down replica set acs730-lab4-7797974465 to 1 from 2
+  Normal  ScalingReplicaSet  11m                deployment-controller  Scaled up replica set acs730-lab4-67bff7669d to 2 from 1
+  Normal  ScalingReplicaSet  10m                deployment-controller  Scaled down replica set acs730-lab4-7797974465 to 0 from 1
+  Normal  ScalingReplicaSet  10m                deployment-controller  Scaled up replica set acs730-lab4-8cc9b597f to 1
+  Normal  ScalingReplicaSet  10m (x2 over 10m)  deployment-controller  (combined from similar events): Scaled up replica set acs730-lab4-bd5965ccc to 1 from 0
+
+=== Rollout status ===
+error: deployment "acs730-lab4" exceeded its progress deadline
