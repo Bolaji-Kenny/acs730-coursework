@@ -1,0 +1,13 @@
+Date: 2026-12-15
+
+IAM CreatePolicy was tested using both LabRole
+and voclabs identities.
+
+LabRole: Successful, exit code 0.
+voclabs: Successful, exit code 0.
+
+The expected AccessDenied error was not reproduced
+under the current AWS Learner Lab permissions.
+
+Both test policies were successfully deleted.
+Neither policy was attached to a user or role.
