@@ -7,9 +7,7 @@ on:
       - "lab4/**"
       - ".github/**"
   pull_request:
-    paths:
-      - "lab4/**"
-      - ".github/**"
+    branches: [main]
   workflow_dispatch:
 
 permissions:
