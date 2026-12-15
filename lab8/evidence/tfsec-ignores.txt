@@ -1,0 +1,7 @@
+11-# Justification: Temporary educational bucket for non-sensitive lab artifacts.
+12-# Access logging is omitted to avoid additional logging infrastructure.
+13-# Residual risk: Reduced visibility into bucket access.
+14-# Author: Kehinde Azeez | Date: 2026-12-15
+15:# tfsec:ignore:aws-s3-enable-bucket-logging
+16-resource "aws_s3_bucket" "artifacts" {
+17-  bucket = "acs730-lab8-${var.owner}-artifacts"

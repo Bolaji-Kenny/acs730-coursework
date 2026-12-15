@@ -1,0 +1,16 @@
+
+Checking lab8
+
+Required files
+  PASS  lab8/README.md
+
+Mechanical checks
+  PASS  terraform validate (lab8)
+  PASS  tfsec, no HIGH/CRITICAL (lab8)
+
+Repository hygiene
+  PASS  no .pem, credentials or .tfstate in git history
+  PASS  .gitignore covers *.pem
+
+Summary for lab8:  5 pass, 0 fail, 0 missing
+
