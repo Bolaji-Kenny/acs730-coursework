@@ -1,5 +1,9 @@
-# Lab 8
+# Lab 8 - Security and Policy as Code
 
-Instructions for this section will be provided in class and on Blackboard when we reach it.
+The Lab 8 Policy Gate uses tfsec v1.28.14 to scan Terraform configurations for HIGH and CRITICAL security findings. The check, named "tfsec (HIGH and above)", is configured as a required status check on the main branch. This prevents Terraform configurations that fail the security scan from being merged through a pull request.
 
-Put your work for Lab 8 in this folder.
+I intentionally introduced two security misconfigurations: public SSH ingress and an unencrypted EBS volume. tfsec detected aws-ec2-no-public-ingress-sgr as CRITICAL and aws-ec2-enable-volume-encryption as HIGH. Pull request #14 failed the security check and GitHub disabled merging. I remediated these findings by restricting SSH access to a single /32 address and enabling EBS encryption using a customer-managed KMS key. I also enabled S3 versioning. The subsequent security scan returned exit code 0, and the pull request became mergeable.
+
+I created a deployment IAM policy that limits permissions to selected EC2, S3 and KMS operations instead of granting unrestricted administrative access. Some wildcard resources remain necessary for resource creation, while other permissions are scoped by resource type, region or bucket naming convention. I documented one signed tfsec exception for S3 access logging because the temporary educational bucket stores non-sensitive lab artifacts. The residual risk is reduced visibility into bucket access. Gitleaks scanned 49 commits and detected no secrets, returning exit code 0. Manual inspection also identified historical LocalStack configuration and state files containing simulated infrastructure information rather than live AWS credentials.
+
+I tested IAM CreatePolicy using both the EC2 instance LabRole and the AWS Academy voclabs identity. Both attempts succeeded with exit code 0, so the expected AccessDenied error could not be reproduced under the current Learner Lab permissions. Both temporary policies were deleted successfully without being attached to any user or role. These results demonstrate that effective permissions must be verified rather than assumed, and that successful policy creation does not establish permission to attach or assume a deployment role.

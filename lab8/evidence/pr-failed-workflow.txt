@@ -1,0 +1,257 @@
+tfsec (HIGH and above)	UNKNOWN STEP	﻿2026-12-15T20:22:48.7166647Z Current runner version: '2.338.2'
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:48.7188324Z ##[group]Runner Image Provisioner
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:48.7189029Z Hosted Compute Agent
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:48.7189504Z Version: 20261111.635
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:48.7190094Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:48.7190687Z Build Date: 2026-11-11T01:49:01Z
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:48.7191242Z Worker ID: {b9d8d417-ed21-42df-b002-93fb960c96bf}
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:48.7191896Z Region: eastus2
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:48.7192345Z Cloud: Azure
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:48.7192846Z ##[endgroup]
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:48.7193944Z ##[group]Operating System
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:48.7194740Z Ubuntu
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:48.7195254Z 26.04.1
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:48.7195682Z LTS
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:48.7196129Z ##[endgroup]
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:48.7196621Z ##[group]Runner Image
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:48.7197114Z Image: ubuntu-26.04
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:48.7197646Z Version: 20261129.15.1
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:48.7198639Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:48.7199917Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:48.7200672Z ##[endgroup]
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:48.7201624Z ##[group]GITHUB_TOKEN Permissions
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:48.7203199Z Contents: read
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:48.7203797Z Metadata: read
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:48.7204450Z ##[endgroup]
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:48.7206408Z Secret source: Actions
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:48.7207200Z Cache mode: write
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:48.7207859Z Prepare workflow directory
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:48.7486418Z Prepare all required actions
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:48.7620929Z Getting action download info
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:49.0252963Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:49.1767131Z Complete job name: tfsec (HIGH and above)
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:49.2502366Z ##[group]Run actions/checkout@v4
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:49.2503127Z with:
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:49.2503485Z   fetch-depth: 0
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:49.2503894Z   repository: Bolaji-Kenny/acs730-coursework
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:49.2507507Z   token: ***
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:49.2507876Z   ssh-strict: true
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:49.2508247Z   ssh-user: git
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:49.2508623Z   persist-credentials: true
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:49.2509019Z   clean: true
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:49.2509385Z   sparse-checkout-cone-mode: true
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:49.2509819Z   fetch-tags: false
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:49.2510186Z   show-progress: true
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:49.2510549Z   lfs: false
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:49.2510890Z   submodules: false
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:49.2511257Z   set-safe-directory: true
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:49.2511672Z   allow-unsafe-pr-checkout: false
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:49.2512319Z ##[endgroup]
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:49.5351614Z Syncing repository: Bolaji-Kenny/acs730-coursework
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:49.5354395Z ##[group]Getting Git version info
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:49.5355698Z Working directory is '/home/runner/work/acs730-coursework/acs730-coursework'
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:49.5357472Z [command]/usr/bin/git version
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:49.5358351Z git version 2.56.1
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:49.5375036Z ##[endgroup]
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:49.5388483Z Temporarily overriding HOME='/home/runner/work/_temp/7892182a-8322-4ac6-ab35-c26c65bc175a' before making global git config changes
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:49.5391031Z Adding repository directory to the temporary git global config as a safe directory
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:49.5393254Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/acs730-coursework/acs730-coursework
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:49.5453463Z Deleting the contents of '/home/runner/work/acs730-coursework/acs730-coursework'
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:49.5457055Z ##[group]Initializing the repository
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:49.5461424Z [command]/usr/bin/git init /home/runner/work/acs730-coursework/acs730-coursework
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:49.5562395Z hint: Using 'master' as the name for the initial branch. This default branch name
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:49.5564130Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:49.5565900Z hint: to use in all of your new repositories, which will suppress this warning,
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:49.5567434Z hint: call:
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:49.5568192Z hint:
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:49.5569057Z hint: 	git config --global init.defaultBranch <name>
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:49.5569988Z hint:
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:49.5570926Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:49.5572416Z hint: 'development'. The just-created branch can be renamed via this command:
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:49.5573408Z hint:
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:49.5573784Z hint: 	git branch -m <name>
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:49.5574202Z hint:
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:49.5574960Z hint: Disable this message with "git config set advice.defaultBranchName false"
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:49.5576361Z Initialized empty Git repository in /home/runner/work/acs730-coursework/acs730-coursework/.git/
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:49.5581716Z [command]/usr/bin/git remote add origin https://github.com/Bolaji-Kenny/acs730-coursework
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:49.5645106Z ##[endgroup]
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:49.5646652Z ##[group]Disabling automatic garbage collection
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:49.5648082Z [command]/usr/bin/git config --local gc.auto 0
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:49.5686912Z ##[endgroup]
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:49.5687974Z ##[group]Setting up auth
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:49.5692589Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:49.5736665Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:49.6162009Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:49.6191947Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:49.6427732Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:49.6457752Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:49.6691088Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:49.6727395Z ##[endgroup]
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:49.6728215Z ##[group]Fetching the repository
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:49.6735395Z [command]/usr/bin/git -c protocol.version=2 fetch --prune --no-recurse-submodules origin +refs/heads/*:refs/remotes/origin/* +refs/tags/*:refs/tags/* +de9fe9395b4adc45e4dcee81d81a4c8393f22a8c:refs/remotes/pull/14/merge
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:50.5969171Z From https://github.com/Bolaji-Kenny/acs730-coursework
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:50.5971750Z  * [new branch]      add-readme                               -> origin/add-readme
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:50.5973571Z  * [new branch]      assignment1                              -> origin/assignment1
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:50.5975415Z  * [new branch]      assignment1-evidence                     -> origin/assignment1-evidence
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:50.5977197Z  * [new branch]      assignment1-fix-bucket                   -> origin/assignment1-fix-bucket
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:50.5978551Z  * [new branch]      assignment2                              -> origin/assignment2
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:50.5979944Z  * [new branch]      lab3                                     -> origin/lab3
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:50.5981195Z  * [new branch]      lab3-fix                                 -> origin/lab3-fix
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:50.5982387Z  * [new branch]      lab5                                     -> origin/lab5
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:50.5983493Z  * [new branch]      lab6                                     -> origin/lab6
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:50.5984817Z  * [new branch]      lab7                                     -> origin/lab7
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:50.5986034Z  * [new branch]      lab8-baseline                            -> origin/lab8-baseline
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:50.5987481Z  * [new branch]      lab8-insecure                            -> origin/lab8-insecure
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:50.5989057Z  * [new branch]      main                                     -> origin/main
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:50.5990561Z  * [new branch]      report-header-fix                        -> origin/report-header-fix
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:50.5992186Z  * [new ref]         de9fe9395b4adc45e4dcee81d81a4c8393f22a8c -> pull/14/merge
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:50.5995203Z ##[endgroup]
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:50.5996333Z ##[group]Determining the checkout info
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:50.5997632Z ##[endgroup]
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:50.5998577Z [command]/usr/bin/git sparse-checkout disable
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:50.6029515Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:50.6063850Z ##[group]Checking out the ref
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:50.6066071Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/14/merge
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:50.6627202Z Note: switching to 'refs/remotes/pull/14/merge'.
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:50.6628203Z 
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:50.6629076Z You are in 'detached HEAD' state. You can look around, make experimental
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:50.6631181Z changes and commit them, and you can discard any commits you make in this
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:50.6633217Z state without impacting any branches by switching back to a branch.
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:50.6634534Z 
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:50.6635392Z If you want to create a new branch to retain commits you create, you may
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:50.6637264Z do so (now or later) by using -c with the switch command. Example:
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:50.6638280Z 
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:50.6638794Z   git switch -c <new-branch-name>
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:50.6639641Z 
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:50.6640147Z Or undo this operation with:
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:50.6640815Z 
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:50.6641262Z   git switch -
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:50.6641792Z 
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:50.6642921Z Turn off this advice by setting config variable advice.detachedHead to false
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:50.6644140Z 
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:50.6645728Z HEAD is now at de9fe93 Merge bcf9501de0a216d52eb1fc443535b153947cdf4d into 6a88d7ea017291fcec37585f7f7ef36bdeae6a99
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:50.6660927Z ##[endgroup]
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:50.6705700Z [command]/usr/bin/git log -1 --format=%H
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:50.6729031Z de9fe9395b4adc45e4dcee81d81a4c8393f22a8c
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:50.6968773Z ##[group]Run curl -fsSL -o tfsec https://github.com/aquasecurity/tfsec/releases/download/v1.28.14/tfsec-linux-amd64
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:50.6971800Z ^[[36;1mcurl -fsSL -o tfsec https://github.com/aquasecurity/tfsec/releases/download/v1.28.14/tfsec-linux-amd64^[[0m
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:50.6973716Z ^[[36;1mchmod +x tfsec^[[0m
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:50.6974859Z ^[[36;1msudo mv tfsec /usr/local/bin/tfsec^[[0m
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:50.6975970Z ^[[36;1mtfsec --version^[[0m
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:50.7011068Z shell: /usr/bin/bash -e {0}
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:50.7011997Z ##[endgroup]
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:51.4860350Z 
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:51.4860768Z ======================================================
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:51.4861196Z tfsec is joining the Trivy family
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:51.4861345Z 
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:51.4861436Z tfsec will continue to remain available 
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:51.4861729Z for the time being, although our engineering 
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:51.4862009Z attention will be directed at Trivy going forward.
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:51.4862243Z 
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:51.4862321Z You can read more here: 
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:51.4862743Z https://github.com/aquasecurity/tfsec/discussions/1994
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:51.4863054Z ======================================================
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:51.4863281Z v1.28.14
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:51.4945435Z ##[group]Run tfsec lab8 --minimum-severity HIGH --no-color
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:51.4945782Z ^[[36;1mtfsec lab8 --minimum-severity HIGH --no-color^[[0m
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:51.4976332Z shell: /usr/bin/bash -e {0}
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:51.4976552Z ##[endgroup]
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:51.7852827Z 
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:51.7853250Z ======================================================
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:51.7853566Z tfsec is joining the Trivy family
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:51.7853716Z 
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:51.7853815Z tfsec will continue to remain available 
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:51.7854644Z for the time being, although our engineering 
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:51.7854912Z attention will be directed at Trivy going forward.
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:51.7924561Z 
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:51.7924732Z You can read more here: 
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:51.7925148Z https://github.com/aquasecurity/tfsec/discussions/1994
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:51.7925560Z ======================================================
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:52.0344803Z 
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:52.0368464Z Result #1 CRITICAL Security group rule allows ingress from public internet. 
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:52.0369487Z ────────────────────────────────────────────────────────────────────────────────
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:52.0369806Z   main.tf:54
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:52.0370128Z ────────────────────────────────────────────────────────────────────────────────
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:52.0389852Z    44    resource "aws_security_group" "admin" {
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:52.0390275Z    ..  
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:52.0390501Z    54  [     cidr_blocks = ["0.0.0.0/0"]
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:52.0390782Z    ..  
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:52.0391028Z    64    }
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:52.0391510Z ────────────────────────────────────────────────────────────────────────────────
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:52.0391919Z           ID aws-ec2-no-public-ingress-sgr
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:52.0392301Z       Impact Your port exposed to the internet
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:52.0392653Z   Resolution Set a more restrictive cidr range
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:52.0392906Z 
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:52.0393006Z   More Information
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:52.0393523Z   - https://aquasecurity.github.io/tfsec/v1.28.14/checks/aws/ec2/no-public-ingress-sgr/
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:52.0394508Z   - https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/security_group_rule#cidr_blocks
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:52.0395444Z ────────────────────────────────────────────────────────────────────────────────
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:52.0395807Z 
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:52.0395813Z 
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:52.0396019Z Result #2 HIGH EBS volume is not encrypted. 
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:52.0396620Z ────────────────────────────────────────────────────────────────────────────────
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:52.0397172Z   main.tf:37
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:52.0397604Z ────────────────────────────────────────────────────────────────────────────────
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:52.0397986Z    34    resource "aws_ebs_volume" "scratch" {
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:52.0398225Z    35      availability_zone = "${var.region}a"
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:52.0398464Z    36      size              = 1
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:52.0398682Z    37  [   encrypted         = false (false)
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:52.0398898Z    38    
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:52.0399049Z    39      tags = {
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:52.0399228Z    40        Name = "acs730-lab8-scratch"
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:52.0399433Z    41      }
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:52.0399581Z    42    }
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:52.0399952Z ────────────────────────────────────────────────────────────────────────────────
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:52.0400334Z           ID aws-ec2-enable-volume-encryption
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:52.0400639Z       Impact Unencrypted sensitive data is vulnerable to compromise.
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:52.0401276Z   Resolution Enable encryption of EBS volumes
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:52.0401436Z 
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:52.0401512Z   More Information
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:52.0401828Z   - https://aquasecurity.github.io/tfsec/v1.28.14/checks/aws/ec2/enable-volume-encryption/
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:52.0402337Z   - https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/ebs_volume#encrypted
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:52.0403125Z ────────────────────────────────────────────────────────────────────────────────
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:52.0403439Z 
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:52.0403443Z 
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:52.0403507Z   timings
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:52.0403739Z   ──────────────────────────────────────────
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:52.0404026Z   disk i/o             46.71µs
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:52.0404434Z   parsing              460.985µs
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:52.0404760Z   adaptation           134.322µs
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:52.0405050Z   checks               3.984103ms
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:52.0405345Z   total                4.62612ms
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:52.0405528Z 
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:52.0405643Z   counts
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:52.0405965Z   ──────────────────────────────────────────
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:52.0406321Z   modules downloaded   0
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:52.0406591Z   modules processed    1
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:52.0406857Z   blocks processed     12
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:52.0407131Z   files read           3
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:52.0407303Z 
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:52.0407395Z   results
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:52.0407752Z   ──────────────────────────────────────────
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:52.0408149Z   passed               8
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:52.0408416Z   ignored              8
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:52.0408685Z   critical             1
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:52.0408946Z   high                 1
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:52.0409208Z   medium               0
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:52.0409463Z   low                  0
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:52.0409631Z 
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:52.0409804Z   8 passed, 8 ignored, 2 potential problem(s) detected.
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:52.0410087Z 
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:52.0460869Z ##[error]Process completed with exit code 1.
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:52.0571159Z Post job cleanup.
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:52.1276257Z [command]/usr/bin/git version
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:52.1317850Z git version 2.56.1
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:52.1351349Z Temporarily overriding HOME='/home/runner/work/_temp/f1b02ffa-9827-4ae8-97e4-72ae60cdd94d' before making global git config changes
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:52.1352341Z Adding repository directory to the temporary git global config as a safe directory
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:52.1356587Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/acs730-coursework/acs730-coursework
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:52.1400537Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:52.1442710Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:52.1723035Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:52.1754896Z http.https://github.com/.extraheader
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:52.1766768Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:52.1809785Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:52.2122548Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:52.2148367Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:52.2528858Z Cleaning up orphan processes
+tfsec (HIGH and above)	UNKNOWN STEP	2026-12-15T20:22:52.2875735Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
