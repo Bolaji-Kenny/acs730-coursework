@@ -8,6 +8,11 @@ resource "aws_kms_key" "artifacts" {
   enable_key_rotation = true
 }
 
+# Justification: Temporary educational bucket for non-sensitive lab artifacts.
+# Access logging is omitted to avoid additional logging infrastructure.
+# Residual risk: Reduced visibility into bucket access.
+# Author: Kehinde Azeez | Date: 2026-12-15
+# tfsec:ignore:aws-s3-enable-bucket-logging
 resource "aws_s3_bucket" "artifacts" {
   bucket = "acs730-lab8-${var.owner}-artifacts"
 }
@@ -34,7 +39,8 @@ resource "aws_s3_bucket_public_access_block" "artifacts" {
 resource "aws_ebs_volume" "scratch" {
   availability_zone = "${var.region}a"
   size              = 1
-  encrypted         = false
+  encrypted         = true
+  kms_key_id        = aws_kms_key.artifacts.arn
 
   tags = {
     Name = "acs730-lab8-scratch"
@@ -51,7 +57,7 @@ resource "aws_security_group" "admin" {
     from_port   = 22
     to_port     = 22
     protocol    = "tcp"
-    cidr_blocks = ["0.0.0.0/0"]
+    cidr_blocks = [var.admin_cidr]
   }
 
   egress {
@@ -60,5 +66,13 @@ resource "aws_security_group" "admin" {
     to_port     = 443
     protocol    = "tcp"
     cidr_blocks = [data.aws_vpc.default.cidr_block]
+  }
+}
+
+resource "aws_s3_bucket_versioning" "artifacts" {
+  bucket = aws_s3_bucket.artifacts.id
+
+  versioning_configuration {
+    status = "Enabled"
   }
 }

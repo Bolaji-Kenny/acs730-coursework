@@ -1,0 +1,4 @@
+[90m8:40PM[0m [32mINF[0m 47 commits scanned.
+[90m8:40PM[0m [32mINF[0m scan completed in 319ms
+[90m8:40PM[0m [32mINF[0m no leaks found
+Exit code: 0
