@@ -1,0 +1,47 @@
+===== DEV DESTROY =====
+module.frontend.aws_instance.frontend: Destruction complete after 30s
+module.frontend.aws_security_group.frontend: Destroying... [id=sg-0e007851ce95f9631]
+module.frontend.aws_security_group.frontend: Destruction complete after 1s
+
+Destroy complete! Resources: 4 destroyed.
+===== PROD DESTROY =====
+module.frontend.aws_instance.frontend: Destruction complete after 40s
+module.frontend.aws_security_group.frontend: Destroying... [id=sg-009f803139a13340d]
+module.frontend.aws_security_group.frontend: Destruction complete after 1s
+
+Destroy complete! Resources: 4 destroyed.
+===== dev STATE =====
+===== prod STATE =====
+===== CUSTOM AMIs =====
+{
+    "Images": []
+}
+===== SNAPSHOTS =====
+{
+    "Snapshots": []
+}
+===== REMAINING EC2 INSTANCES =====
+----------------------------------------------------------
+|                    DescribeInstances                   |
++----------------------+----------------------+----------+
+|          ID          |        Name          |  State   |
++----------------------+----------------------+----------+
+|  i-01183a05d47b447cd |  acs730-workstation  |  running |
++----------------------+----------------------+----------+
+===== UNATTACHED EBS VOLUMES =====
+{
+    "Volumes": []
+}
+===== REMAINING KUBERNETES NAMESPACES =====
+NAME                 STATUS   AGE
+acs730-final         Active   46h
+default              Active   5d2h
+kube-node-lease      Active   5d2h
+kube-public          Active   5d2h
+kube-system          Active   5d2h
+lab7                 Active   5d1h
+local-path-storage   Active   5d2h
+===== API BRIDGE STATUS =====
+inactive
+===== RUNNER STATUS =====
+active
