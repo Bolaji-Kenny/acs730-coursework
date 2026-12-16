@@ -1,0 +1,16 @@
+[Unit]
+Description=ACS730 Final Project Kubernetes API Bridge
+After=network-online.target docker.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=ec2-user
+Environment=HOME=/home/ec2-user
+Environment=KUBECONFIG=/home/ec2-user/.kube/final-project-deployer.config
+ExecStart=/usr/local/bin/kubectl -n final-project port-forward --address 172.31.20.90 svc/final-api 30081:8000
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

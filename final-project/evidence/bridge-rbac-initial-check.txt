@@ -1,0 +1,10 @@
+===== Port forwarding =====
+no
+===== Read secrets =====
+no
+===== Delete nodes =====
+Warning: resource 'nodes' is not namespace scoped
+
+no
+===== Modify Lab 7 =====
+no

@@ -1,0 +1,26 @@
+===== Deployer identity =====
+ATTRIBUTE                                           VALUE
+Username                                            system:serviceaccount:final-project:final-deployer
+UID                                                 ad10810b-b73e-4e54-864a-ca295d45944b
+Groups                                              [system:serviceaccounts system:serviceaccounts:final-project system:authenticated]
+Extra: authentication.kubernetes.io/credential-id   [JTI=6d298c03-f257-4208-b4e8-5a95a1460f00]
+===== Patch deployments =====
+yes
+===== Read secrets =====
+no
+===== Delete nodes =====
+Warning: resource 'nodes' is not namespace scoped
+
+no
+===== Modify Lab 7 =====
+no
+===== Deployment status =====
+NAME                        READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/final-api   2/2     2            2           19m
+
+NAME                             READY   STATUS    RESTARTS   AGE
+pod/final-api-8558fbbcd6-569fx   1/1     Running   0          19m
+pod/final-api-8558fbbcd6-vczlx   1/1     Running   0          19m
+
+NAME                TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)    AGE
+service/final-api   ClusterIP   10.96.228.115   <none>        8000/TCP   19m

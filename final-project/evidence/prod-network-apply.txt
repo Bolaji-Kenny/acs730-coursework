@@ -1,0 +1,12 @@
+module.frontend.aws_security_group.frontend: Modifying... [id=sg-009f803139a13340d]
+module.frontend.aws_security_group.frontend: Modifications complete after 1s [id=sg-009f803139a13340d]
+module.frontend.aws_security_group_rule.api_bridge: Creating...
+module.frontend.aws_security_group_rule.api_bridge: Creation complete after 1s [id=sgrule-2505219201]
+
+Apply complete! Resources: 1 added, 1 changed, 0 destroyed.
+
+Outputs:
+
+alarm_name = "acs730-final-prod-health"
+instance_id = "i-07845c9d05bbe0111"
+private_ip = "172.31.1.64"

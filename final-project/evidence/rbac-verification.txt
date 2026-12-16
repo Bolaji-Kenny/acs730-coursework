@@ -1,0 +1,10 @@
+===== Allowed: patch deployments =====
+yes
+===== Denied: read secrets =====
+no
+===== Denied: delete nodes =====
+Warning: resource 'nodes' is not namespace scoped
+
+no
+===== Denied: modify Lab 7 =====
+no

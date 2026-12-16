@@ -1,0 +1,30 @@
+---
+- name: Configure final project frontend
+  hosts: role_frontend
+  become: true
+  gather_facts: true
+
+  tasks:
+    - name: Install Nginx
+      ansible.builtin.dnf:
+        name: nginx
+        state: present
+
+    - name: Deploy frontend page
+      ansible.builtin.template:
+        src: index.html.j2
+        dest: /usr/share/nginx/html/index.html
+        owner: root
+        group: root
+        mode: "0644"
+
+    - name: Enable and start Nginx
+      ansible.builtin.systemd:
+        name: nginx
+        enabled: true
+        state: started
+
+    - name: Verify frontend health
+      ansible.builtin.uri:
+        url: http://127.0.0.1/
+        status_code: 200
