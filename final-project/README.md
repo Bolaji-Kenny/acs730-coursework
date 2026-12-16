@@ -223,3 +223,11 @@ Additional evidence:
 - [Kubernetes rollout](evidence/final-project-rollout.png)
 - [End-to-end smoke tests](evidence/final-project-smoke-tests.png)
 
+## 14. Final Project Demo Video
+
+[Watch the Final Project Demonstration](https://drive.google.com/file/d/13RDmaeMdE3VY1iNese78WtRjpASIFf49/view?usp=sharing)
+
+The recorded demonstration shows a live application
+update from version 1.0.0 to 1.0.1, required security
+checks, automated CI/CD deployment, Kubernetes
+verification, CloudWatch monitoring and design decisions.
