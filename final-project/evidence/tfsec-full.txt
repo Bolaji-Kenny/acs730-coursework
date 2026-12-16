@@ -1,0 +1,63 @@
+
+======================================================
+tfsec is joining the Trivy family
+
+tfsec will continue to remain available 
+for the time being, although our engineering 
+attention will be directed at Trivy going forward.
+
+You can read more here: 
+https://github.com/aquasecurity/tfsec/discussions/1994
+======================================================
+
+Results #1-3 IGNORED (CRITICAL) Security group rule allows egress to multiple public internet addresses. (3 similar results)
+─────────────────────────────────────────────────────────────────────────────────────────────────────────
+  modules/frontend/main.tf:43
+   via environments/dev/main.tf:23-26 (module.frontend)
+─────────────────────────────────────────────────────────────────────────────────────────────────────────
+   20    resource "aws_security_group" "frontend" {
+   ..  
+   43  [     cidr_blocks = ["0.0.0.0/0"]
+   ..  
+   50    }
+─────────────────────────────────────────────────────────────────────────────────────────────────────────
+  Individual Causes
+  - modules/frontend/main.tf:23-26 (module.frontend) 2 instances
+  - modules/frontend/main.tf:20-50 (aws_security_group.frontend)
+─────────────────────────────────────────────────────────────────────────────────────────────────────────
+          ID aws-ec2-no-public-egress-sgr
+      Impact Your port is egressing data to the internet
+  Resolution Set a more restrictive cidr range
+
+  More Information
+  - https://aquasecurity.github.io/tfsec/v1.28.14/checks/aws/ec2/no-public-egress-sgr/
+  - https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/security_group
+─────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+  timings
+  ──────────────────────────────────────────
+  disk i/o             116.432µs
+  parsing              12.266041ms
+  adaptation           566.137µs
+  checks               48.235783ms
+  total                61.184393ms
+
+  counts
+  ──────────────────────────────────────────
+  modules downloaded   0
+  modules processed    5
+  blocks processed     42
+  files read           5
+
+  results
+  ──────────────────────────────────────────
+  passed               21
+  ignored              3
+  critical             0
+  high                 0
+  medium               0
+  low                  0
+
+  21 passed, 3 ignored, 0 potential problem(s) detected.
+

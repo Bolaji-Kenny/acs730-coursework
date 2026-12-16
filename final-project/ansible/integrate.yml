@@ -1,0 +1,36 @@
+---
+- name: Integrate frontend with Kubernetes backend
+  hosts: role_frontend
+  become: true
+
+  vars:
+    backend_host: "172.31.20.90"
+
+  tasks:
+    - name: Configure Nginx reverse proxy
+      ansible.builtin.template:
+        src: api-proxy.conf.j2
+        dest: /etc/nginx/conf.d/final-api.conf
+        owner: root
+        group: root
+        mode: "0644"
+      notify: Reload Nginx
+
+    - name: Validate Nginx configuration
+      ansible.builtin.command: nginx -t
+      changed_when: false
+
+    - name: Apply pending handlers
+      ansible.builtin.meta: flush_handlers
+
+    - name: Verify proxied Kubernetes API
+      ansible.builtin.uri:
+        url: http://127.0.0.1/api/
+        status_code: 200
+        return_content: true
+
+  handlers:
+    - name: Reload Nginx
+      ansible.builtin.systemd:
+        name: nginx
+        state: reloaded

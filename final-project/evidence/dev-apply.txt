@@ -1,0 +1,22 @@
+module.frontend.data.aws_ssm_parameter.al2023: Reading...
+module.frontend.data.aws_vpc.default: Reading...
+module.frontend.data.aws_ssm_parameter.al2023: Read complete after 0s [id=/aws/service/ami-amazon-linux-latest/al2023-ami-kernel-default-x86_64]
+module.frontend.data.aws_vpc.default: Read complete after 1s [id=vpc-0be070fb9522d4de9]
+module.frontend.aws_security_group.frontend: Refreshing state... [id=sg-0e007851ce95f9631]
+module.frontend.data.aws_subnets.default: Reading...
+module.frontend.data.aws_subnets.default: Read complete after 0s [id=us-east-1]
+module.frontend.aws_instance.frontend: Refreshing state... [id=i-0f59cfc9648ba48ab]
+module.frontend.aws_cloudwatch_metric_alarm.health: Refreshing state... [id=acs730-final-dev-health]
+
+No changes. Your infrastructure matches the configuration.
+
+Terraform has compared your real infrastructure against your configuration
+and found no differences, so no changes are needed.
+
+Apply complete! Resources: 0 added, 0 changed, 0 destroyed.
+
+Outputs:
+
+alarm_name = "acs730-final-dev-health"
+instance_id = "i-0f59cfc9648ba48ab"
+private_ip = "172.31.6.159"

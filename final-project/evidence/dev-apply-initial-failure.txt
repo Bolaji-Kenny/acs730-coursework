@@ -1,0 +1,10 @@
+module.frontend.aws_security_group.frontend: Creating...
+module.frontend.aws_security_group.frontend: Creation complete after 2s [id=sg-0e007851ce95f9631]
+module.frontend.aws_instance.frontend: Creating...
+
+Error: creating EC2 Instance: operation error EC2: RunInstances, https response error StatusCode: 400, RequestID: ca305cd4-03a2-48c9-86ce-b8c356585198, api error Unsupported: Your requested instance type (t3.micro) is not supported in your requested Availability Zone (us-east-1e). Please retry your request by not specifying an Availability Zone or choosing us-east-1a, us-east-1b, us-east-1c, us-east-1d, us-east-1f.
+
+  with module.frontend.aws_instance.frontend,
+  on ../../modules/frontend/main.tf line 52, in resource "aws_instance" "frontend":
+  52: resource "aws_instance" "frontend" {
+

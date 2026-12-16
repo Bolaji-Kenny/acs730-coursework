@@ -1,0 +1,49 @@
+[WARNING]: Collection amazon.aws does not support Ansible version 2.15.3
+[DEPRECATION WARNING]: The 'tags' host variable is deprecated. Use 'ec2_tags' 
+instead. This feature will be removed from amazon.aws in a release after 
+2026-12-01. Deprecation warnings can be disabled by setting 
+deprecation_warnings=False in ansible.cfg.
+i-07845c9d05bbe0111 | SUCCESS => {
+    "changed": false,
+    "connection": "close",
+    "content": "{\"message\":\"ACS730 Final Project API\",\"platform\":\"Kubernetes\",\"status\":\"online\",\"version\":\"1.0.0\"}\n",
+    "content_length": "99",
+    "content_type": "application/json",
+    "cookies": {},
+    "cookies_string": "",
+    "date": "Wed, 16 Dec 2026 17:44:48 GMT",
+    "elapsed": 0,
+    "json": {
+        "message": "ACS730 Final Project API",
+        "platform": "Kubernetes",
+        "status": "online",
+        "version": "1.0.0"
+    },
+    "msg": "OK (99 bytes)",
+    "redirected": false,
+    "server": "gunicorn",
+    "status": 200,
+    "url": "http://172.31.20.90:30081/"
+}
+i-0f59cfc9648ba48ab | SUCCESS => {
+    "changed": false,
+    "connection": "close",
+    "content": "{\"message\":\"ACS730 Final Project API\",\"platform\":\"Kubernetes\",\"status\":\"online\",\"version\":\"1.0.0\"}\n",
+    "content_length": "99",
+    "content_type": "application/json",
+    "cookies": {},
+    "cookies_string": "",
+    "date": "Wed, 16 Dec 2026 17:44:48 GMT",
+    "elapsed": 0,
+    "json": {
+        "message": "ACS730 Final Project API",
+        "platform": "Kubernetes",
+        "status": "online",
+        "version": "1.0.0"
+    },
+    "msg": "OK (99 bytes)",
+    "redirected": false,
+    "server": "gunicorn",
+    "status": 200,
+    "url": "http://172.31.20.90:30081/"
+}
