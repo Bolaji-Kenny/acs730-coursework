@@ -1,0 +1,21 @@
+---
+plugin: amazon.aws.aws_ec2
+
+regions:
+  - us-east-1
+
+filters:
+  "tag:Project": acs730-final
+  "tag:Role": frontend
+  instance-state-name: running
+
+hostnames:
+  - instance-id
+
+keyed_groups:
+  - key: ec2_tags.Role
+    prefix: role
+    separator: "_"
+  - key: ec2_tags.Environment
+    prefix: env
+    separator: "_"

@@ -1,0 +1,20 @@
+===== dev =====
+alarm_name = "acs730-final-dev-health"
+instance_id = "i-0f59cfc9648ba48ab"
+private_ip = "172.31.6.159"
+module.frontend.data.aws_ssm_parameter.al2023
+module.frontend.data.aws_subnets.default
+module.frontend.data.aws_vpc.default
+module.frontend.aws_cloudwatch_metric_alarm.health
+module.frontend.aws_instance.frontend
+module.frontend.aws_security_group.frontend
+===== prod =====
+alarm_name = "acs730-final-prod-health"
+instance_id = "i-07845c9d05bbe0111"
+private_ip = "172.31.1.64"
+module.frontend.data.aws_ssm_parameter.al2023
+module.frontend.data.aws_subnets.default
+module.frontend.data.aws_vpc.default
+module.frontend.aws_cloudwatch_metric_alarm.health
+module.frontend.aws_instance.frontend
+module.frontend.aws_security_group.frontend

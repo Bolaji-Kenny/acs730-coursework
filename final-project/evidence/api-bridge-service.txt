@@ -1,0 +1,16 @@
+===== Bridge service =====
+active
+===== Listening port =====
+LISTEN 0      4096    172.31.20.90:30081      0.0.0.0:*    users:(("kubectl",pid=20931,fd=8))    
+===== DEV API =====
+{"message":"ACS730 Final Project API","platform":"Kubernetes","status":"online","version":"1.0.0"}
+
+===== PROD API =====
+{"message":"ACS730 Final Project API","platform":"Kubernetes","status":"online","version":"1.0.0"}
+
+===== DEV Health =====
+{"status":"ok"}
+
+===== PROD Health =====
+{"status":"ok"}
+

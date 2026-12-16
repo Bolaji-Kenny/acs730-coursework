@@ -1,0 +1,17 @@
+[WARNING]: Collection amazon.aws does not support Ansible version 2.15.3
+[DEPRECATION WARNING]: The 'tags' host variable is deprecated. Use 'ec2_tags' 
+instead. This feature will be removed from amazon.aws in a release after 
+2026-12-01. Deprecation warnings can be disabled by setting 
+deprecation_warnings=False in ansible.cfg.
+@all:
+  |--@ungrouped:
+  |--@aws_ec2:
+  |  |--i-07845c9d05bbe0111
+  |  |--i-0f59cfc9648ba48ab
+  |--@role_frontend:
+  |  |--i-07845c9d05bbe0111
+  |  |--i-0f59cfc9648ba48ab
+  |--@env_prod:
+  |  |--i-07845c9d05bbe0111
+  |--@env_dev:
+  |  |--i-0f59cfc9648ba48ab
