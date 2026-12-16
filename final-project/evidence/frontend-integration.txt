@@ -1,0 +1,36 @@
+[WARNING]: Collection amazon.aws does not support Ansible version 2.15.3
+[DEPRECATION WARNING]: The 'tags' host variable is deprecated. Use 'ec2_tags' 
+instead. This feature will be removed from amazon.aws in a release after 
+2026-12-01. Deprecation warnings can be disabled by setting 
+deprecation_warnings=False in ansible.cfg.
+
+PLAY [Integrate frontend with Kubernetes backend] ******************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [i-0f59cfc9648ba48ab]
+ok: [i-07845c9d05bbe0111]
+
+TASK [Configure Nginx reverse proxy] *******************************************
+changed: [i-07845c9d05bbe0111]
+changed: [i-0f59cfc9648ba48ab]
+
+TASK [Validate Nginx configuration] ********************************************
+ok: [i-07845c9d05bbe0111]
+ok: [i-0f59cfc9648ba48ab]
+
+TASK [Apply pending handlers] **************************************************
+
+TASK [Apply pending handlers] **************************************************
+
+RUNNING HANDLER [Reload Nginx] *************************************************
+changed: [i-07845c9d05bbe0111]
+changed: [i-0f59cfc9648ba48ab]
+
+TASK [Verify proxied Kubernetes API] *******************************************
+ok: [i-0f59cfc9648ba48ab]
+ok: [i-07845c9d05bbe0111]
+
+PLAY RECAP *********************************************************************
+i-07845c9d05bbe0111        : ok=5    changed=2    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+i-0f59cfc9648ba48ab        : ok=5    changed=2    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+

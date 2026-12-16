@@ -1,0 +1,9 @@
+NAME                        READY   UP-TO-DATE   AVAILABLE   AGE   CONTAINERS   IMAGES                   SELECTOR
+deployment.apps/final-api   2/2     2            2           9s    api          acs730-final-api:1.0.0   app=final-api
+
+NAME                             READY   STATUS    RESTARTS   AGE   IP           NODE                   NOMINATED NODE   READINESS GATES
+pod/final-api-8558fbbcd6-569fx   1/1     Running   0          9s    10.244.0.8   acs730-control-plane   <none>           <none>
+pod/final-api-8558fbbcd6-vczlx   1/1     Running   0          9s    10.244.0.7   acs730-control-plane   <none>           <none>
+
+NAME                TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)    AGE   SELECTOR
+service/final-api   ClusterIP   10.96.228.115   <none>        8000/TCP   9s    app=final-api

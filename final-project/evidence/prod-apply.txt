@@ -1,0 +1,15 @@
+module.frontend.aws_security_group.frontend: Creating...
+module.frontend.aws_security_group.frontend: Creation complete after 2s [id=sg-009f803139a13340d]
+module.frontend.aws_instance.frontend: Creating...
+module.frontend.aws_instance.frontend: Still creating... [10s elapsed]
+module.frontend.aws_instance.frontend: Creation complete after 14s [id=i-07845c9d05bbe0111]
+module.frontend.aws_cloudwatch_metric_alarm.health: Creating...
+module.frontend.aws_cloudwatch_metric_alarm.health: Creation complete after 0s [id=acs730-final-prod-health]
+
+Apply complete! Resources: 3 added, 0 changed, 0 destroyed.
+
+Outputs:
+
+alarm_name = "acs730-final-prod-health"
+instance_id = "i-07845c9d05bbe0111"
+private_ip = "172.31.1.64"

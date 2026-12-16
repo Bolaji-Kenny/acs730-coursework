@@ -1,0 +1,12 @@
+===== DEV API =====
+{"message":"ACS730 Final Project API","platform":"Kubernetes","status":"online","version":"1.0.0"}
+
+===== PROD API =====
+{"message":"ACS730 Final Project API","platform":"Kubernetes","status":"online","version":"1.0.0"}
+
+===== DEV API HEALTH =====
+{"status":"ok"}
+
+===== PROD API HEALTH =====
+{"status":"ok"}
+

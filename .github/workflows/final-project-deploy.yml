@@ -1,0 +1,123 @@
+name: Final Project CI-CD
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: final-project-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  policy-gate:
+    name: Final Project Security Gate
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: "1.10.5"
+
+      - name: Terraform formatting
+        run: terraform fmt -check -recursive final-project/terraform
+
+      - name: Terraform validation
+        run: |
+          for env in dev prod; do
+            terraform -chdir=final-project/terraform/environments/$env init -backend=false -input=false
+            terraform -chdir=final-project/terraform/environments/$env validate
+          done
+
+      - name: Install tfsec
+        run: |
+          curl -fsSL -o tfsec https://github.com/aquasecurity/tfsec/releases/download/v1.28.14/tfsec-linux-amd64
+          chmod +x tfsec
+          sudo mv tfsec /usr/local/bin/tfsec
+          tfsec --version
+
+      - name: Blocking security scan
+        run: |
+          tfsec final-project/terraform \
+            --minimum-severity HIGH --no-color
+
+      - name: Install kubeconform
+        run: |
+          curl -fsSL https://github.com/yannh/kubeconform/releases/download/v0.6.7/kubeconform-linux-amd64.tar.gz | tar xz
+          sudo mv kubeconform /usr/local/bin/
+
+      - name: Validate Kubernetes manifests
+        run: |
+          kubeconform -strict -summary final-project/k8s/
+
+  deploy:
+    name: Deploy Final Project API
+    needs: policy-gate
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: [self-hosted, linux, x64]
+    timeout-minutes: 15
+
+    env:
+      KUBECONFIG: /home/ec2-user/.kube/final-project-deployer.config
+      CLUSTER: acs730
+      NS: final-project
+      IMAGE: acs730-final-api:${{ github.sha }}
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Verify deployment identity
+        run: |
+          kubectl auth whoami
+          kubectl auth can-i patch deployments -n "$NS"
+
+      - name: Build Docker image
+        run: docker build -t "$IMAGE" final-project/app/
+
+      - name: Load image into kind
+        run: kind load docker-image "$IMAGE" --name "$CLUSTER"
+
+      - name: Update deployment
+        run: |
+          kubectl -n "$NS" set image deployment/final-api api="$IMAGE"
+
+      - name: Verify rollout
+        run: |
+          kubectl -n "$NS" rollout status deployment/final-api --timeout=120s
+          kubectl -n "$NS" get deployment,pods,svc
+
+      - name: End-to-end smoke tests
+        run: |
+          for env in dev prod; do
+            IP=$(aws ec2 describe-instances \
+              --filters \
+                "Name=tag:Project,Values=acs730-final" \
+                "Name=tag:Environment,Values=$env" \
+                "Name=tag:Role,Values=frontend" \
+                "Name=instance-state-name,Values=running" \
+              --query 'Reservations[].Instances[].PrivateIpAddress' \
+              --output text)
+
+            [[ "$IP" =~ ^[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+$ ]]
+
+            echo "===== $env API ====="
+            curl -fsS --retry 10 --retry-delay 3 --retry-all-errors --max-time 15 "http://$IP/api/"
+            echo
+
+            echo "===== $env health ====="
+            curl -fsS --retry 10 --retry-delay 3 --retry-all-errors --max-time 15 "http://$IP/api/health"
+            echo
+          done
+
+      - name: Diagnostics on failure
+        if: failure()
+        run: |
+          kubectl -n "$NS" get pods -o wide
+          kubectl -n "$NS" describe deployment/final-api
