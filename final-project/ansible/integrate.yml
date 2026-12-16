@@ -28,6 +28,10 @@
         url: http://127.0.0.1/api/
         status_code: 200
         return_content: true
+      register: api_result
+      until: api_result.status | default(0) == 200
+      retries: 15
+      delay: 5
 
   handlers:
     - name: Reload Nginx
