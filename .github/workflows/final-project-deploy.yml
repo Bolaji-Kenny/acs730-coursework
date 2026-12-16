@@ -5,6 +5,9 @@ on:
     branches: [main]
   push:
     branches: [main]
+    paths:
+      - 'final-project/**'
+      - '.github/workflows/final-project-deploy.yml'
   workflow_dispatch:
 
 permissions:
@@ -62,7 +65,7 @@ jobs:
     needs: policy-gate
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     runs-on: [self-hosted, linux, x64]
-    timeout-minutes: 15
+    timeout-minutes: 30
 
     env:
       KUBECONFIG: /home/ec2-user/.kube/final-project-deployer.config
@@ -72,6 +75,32 @@ jobs:
 
     steps:
       - uses: actions/checkout@v4
+
+      - name: Verify AWS instance profile
+        run: |
+          aws sts get-caller-identity
+          aws configure list
+
+      - name: Provision dev and prod infrastructure
+        run: |
+          set -euo pipefail
+
+          ACCOUNT_ID=$(aws sts get-caller-identity --query Account --output text)
+          BUCKET="acs730-tfstate-$ACCOUNT_ID"
+
+          for env in dev prod; do
+            echo "===== Deploying $env infrastructure ====="
+
+            terraform -chdir=final-project/terraform/environments/$env init -input=false -backend-config="bucket=$BUCKET"
+
+            terraform -chdir=final-project/terraform/environments/$env apply -input=false -auto-approve -no-color
+          done
+
+      - name: Configure frontend instances
+        working-directory: final-project/ansible
+        run: |
+          ansible-inventory --graph
+          ansible-playbook site.yml
 
       - name: Verify deployment identity
         run: |
@@ -92,6 +121,11 @@ jobs:
         run: |
           kubectl -n "$NS" rollout status deployment/final-api --timeout=120s
           kubectl -n "$NS" get deployment,pods,svc
+
+      - name: Configure frontend API integration
+        working-directory: final-project/ansible
+        run: |
+          ansible-playbook integrate.yml
 
       - name: End-to-end smoke tests
         run: |
