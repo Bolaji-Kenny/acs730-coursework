@@ -231,3 +231,23 @@ The recorded demonstration shows a live application
 update from version 1.0.0 to 1.0.1, required security
 checks, automated CI/CD deployment, Kubernetes
 verification, CloudWatch monitoring and design decisions.
+
+## 15. Final Infrastructure Teardown
+
+Following the recorded demonstration, all final-project
+AWS infrastructure was destroyed.
+
+- Dev: 4 resources destroyed.
+- Prod: 4 resources destroyed.
+- Both Terraform states are empty.
+- No custom AMIs or snapshots remain.
+- No unattached EBS volumes remain.
+- Final-project Kubernetes namespace deleted.
+- API bridge service disabled.
+- Workstation and GitHub Actions runner preserved.
+
+Teardown evidence:
+
+- [Dev destroy](evidence/dev-destroy.txt)
+- [Prod destroy](evidence/prod-destroy.txt)
+- [Final teardown verification](evidence/teardown.txt)

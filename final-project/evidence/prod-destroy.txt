@@ -1,0 +1,246 @@
+module.frontend.data.aws_instance.workstation: Reading...
+module.frontend.data.aws_vpc.default: Reading...
+module.frontend.data.aws_ssm_parameter.al2023: Reading...
+module.frontend.data.aws_ssm_parameter.al2023: Read complete after 0s [id=/aws/service/ami-amazon-linux-latest/al2023-ami-kernel-default-x86_64]
+module.frontend.data.aws_vpc.default: Read complete after 1s [id=vpc-0be070fb9522d4de9]
+module.frontend.data.aws_subnets.default: Reading...
+module.frontend.data.aws_subnets.default: Read complete after 0s [id=us-east-1]
+module.frontend.data.aws_instance.workstation: Read complete after 1s [id=i-01183a05d47b447cd]
+module.frontend.aws_security_group.frontend: Refreshing state... [id=sg-009f803139a13340d]
+module.frontend.aws_security_group_rule.api_bridge: Refreshing state... [id=sgrule-2505219201]
+module.frontend.aws_instance.frontend: Refreshing state... [id=i-07845c9d05bbe0111]
+module.frontend.aws_cloudwatch_metric_alarm.health: Refreshing state... [id=acs730-final-prod-health]
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  - destroy
+
+Terraform will perform the following actions:
+
+  # module.frontend.aws_cloudwatch_metric_alarm.health will be destroyed
+  - resource "aws_cloudwatch_metric_alarm" "health" {
+      - actions_enabled                       = true -> null
+      - alarm_actions                         = [] -> null
+      - alarm_description                     = "Frontend EC2 instance status check" -> null
+      - alarm_name                            = "acs730-final-prod-health" -> null
+      - arn                                   = "arn:aws:cloudwatch:us-east-1:224364172046:alarm:acs730-final-prod-health" -> null
+      - comparison_operator                   = "GreaterThanOrEqualToThreshold" -> null
+      - datapoints_to_alarm                   = 0 -> null
+      - dimensions                            = {
+          - "InstanceId" = "i-07845c9d05bbe0111"
+        } -> null
+      - evaluation_periods                    = 2 -> null
+      - id                                    = "acs730-final-prod-health" -> null
+      - insufficient_data_actions             = [] -> null
+      - metric_name                           = "StatusCheckFailed" -> null
+      - namespace                             = "AWS/EC2" -> null
+      - ok_actions                            = [] -> null
+      - period                                = 60 -> null
+      - statistic                             = "Maximum" -> null
+      - tags                                  = {} -> null
+      - tags_all                              = {} -> null
+      - threshold                             = 1 -> null
+      - treat_missing_data                    = "missing" -> null
+        # (4 unchanged attributes hidden)
+    }
+
+  # module.frontend.aws_instance.frontend will be destroyed
+  - resource "aws_instance" "frontend" {
+      - ami                                  = (sensitive value) -> null
+      - arn                                  = "arn:aws:ec2:us-east-1:224364172046:instance/i-07845c9d05bbe0111" -> null
+      - associate_public_ip_address          = true -> null
+      - availability_zone                    = "us-east-1a" -> null
+      - cpu_core_count                       = 1 -> null
+      - cpu_threads_per_core                 = 2 -> null
+      - disable_api_stop                     = false -> null
+      - disable_api_termination              = false -> null
+      - ebs_optimized                        = true -> null
+      - get_password_data                    = false -> null
+      - hibernation                          = false -> null
+      - iam_instance_profile                 = "LabInstanceProfile" -> null
+      - id                                   = "i-07845c9d05bbe0111" -> null
+      - instance_initiated_shutdown_behavior = "stop" -> null
+      - instance_state                       = "running" -> null
+      - instance_type                        = "t3.micro" -> null
+      - ipv6_address_count                   = 0 -> null
+      - ipv6_addresses                       = [] -> null
+      - monitoring                           = true -> null
+      - placement_partition_number           = 0 -> null
+      - primary_network_interface_id         = "eni-0c06be27e7f700f20" -> null
+      - private_dns                          = "ip-172-31-1-64.ec2.internal" -> null
+      - private_ip                           = "172.31.1.64" -> null
+      - public_dns                           = "ec2-98-82-28-46.compute-1.amazonaws.com" -> null
+      - public_ip                            = "98.82.28.46" -> null
+      - secondary_private_ips                = [] -> null
+      - security_groups                      = [
+          - "acs730-final-prod-20261216154410049700000001",
+        ] -> null
+      - source_dest_check                    = true -> null
+      - subnet_id                            = "subnet-075985f885f0ef898" -> null
+      - tags                                 = {
+          - "Environment" = "prod"
+          - "Name"        = "acs730-final-prod-frontend"
+          - "Project"     = "acs730-final"
+          - "Role"        = "frontend"
+        } -> null
+      - tags_all                             = {
+          - "Environment" = "prod"
+          - "Name"        = "acs730-final-prod-frontend"
+          - "Project"     = "acs730-final"
+          - "Role"        = "frontend"
+        } -> null
+      - tenancy                              = "default" -> null
+      - user_data_replace_on_change          = false -> null
+      - vpc_security_group_ids               = [
+          - "sg-009f803139a13340d",
+        ] -> null
+        # (7 unchanged attributes hidden)
+
+      - capacity_reservation_specification {
+          - capacity_reservation_preference = "open" -> null
+        }
+
+      - cpu_options {
+          - core_count       = 1 -> null
+          - threads_per_core = 2 -> null
+            # (1 unchanged attribute hidden)
+        }
+
+      - credit_specification {
+          - cpu_credits = "unlimited" -> null
+        }
+
+      - enclave_options {
+          - enabled = false -> null
+        }
+
+      - maintenance_options {
+          - auto_recovery = "default" -> null
+        }
+
+      - metadata_options {
+          - http_endpoint               = "enabled" -> null
+          - http_protocol_ipv6          = "disabled" -> null
+          - http_put_response_hop_limit = 2 -> null
+          - http_tokens                 = "required" -> null
+          - instance_metadata_tags      = "disabled" -> null
+        }
+
+      - private_dns_name_options {
+          - enable_resource_name_dns_a_record    = false -> null
+          - enable_resource_name_dns_aaaa_record = false -> null
+          - hostname_type                        = "ip-name" -> null
+        }
+
+      - root_block_device {
+          - delete_on_termination = true -> null
+          - device_name           = "/dev/xvda" -> null
+          - encrypted             = true -> null
+          - iops                  = 3000 -> null
+          - kms_key_id            = "arn:aws:kms:us-east-1:224364172046:key/a8f23953-448c-4b90-a27a-07e5787d2a0a" -> null
+          - tags                  = {} -> null
+          - tags_all              = {} -> null
+          - throughput            = 125 -> null
+          - volume_id             = "vol-0dcc8d316cda6a1b1" -> null
+          - volume_size           = 8 -> null
+          - volume_type           = "gp3" -> null
+        }
+    }
+
+  # module.frontend.aws_security_group.frontend will be destroyed
+  - resource "aws_security_group" "frontend" {
+      - arn                    = "arn:aws:ec2:us-east-1:224364172046:security-group/sg-009f803139a13340d" -> null
+      - description            = "Final project frontend security group" -> null
+      - egress                 = [
+          - {
+              - cidr_blocks      = [
+                  - "0.0.0.0/0",
+                ]
+              - description      = "HTTPS for SSM and packages"
+              - from_port        = 443
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "tcp"
+              - security_groups  = []
+              - self             = false
+              - to_port          = 443
+            },
+          - {
+              - cidr_blocks      = []
+              - description      = "Kubernetes API bridge"
+              - from_port        = 30081
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "tcp"
+              - security_groups  = [
+                  - "sg-09d56df46eb3525f4",
+                ]
+              - self             = false
+              - to_port          = 30081
+            },
+        ] -> null
+      - id                     = "sg-009f803139a13340d" -> null
+      - ingress                = [
+          - {
+              - cidr_blocks      = [
+                  - "172.31.0.0/16",
+                ]
+              - description      = "HTTP from within the VPC"
+              - from_port        = 80
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "tcp"
+              - security_groups  = []
+              - self             = false
+              - to_port          = 80
+            },
+        ] -> null
+      - name                   = "acs730-final-prod-20261216154410049700000001" -> null
+      - name_prefix            = "acs730-final-prod-" -> null
+      - owner_id               = "224364172046" -> null
+      - revoke_rules_on_delete = false -> null
+      - tags                   = {
+          - "Environment" = "prod"
+          - "Project"     = "acs730-final"
+        } -> null
+      - tags_all               = {
+          - "Environment" = "prod"
+          - "Project"     = "acs730-final"
+        } -> null
+      - vpc_id                 = "vpc-0be070fb9522d4de9" -> null
+    }
+
+  # module.frontend.aws_security_group_rule.api_bridge will be destroyed
+  - resource "aws_security_group_rule" "api_bridge" {
+      - description              = "Final project API from frontend" -> null
+      - from_port                = 30081 -> null
+      - id                       = "sgrule-2505219201" -> null
+      - protocol                 = "tcp" -> null
+      - security_group_id        = "sg-09d56df46eb3525f4" -> null
+      - security_group_rule_id   = "sgr-07c1853664ea3c9c5" -> null
+      - self                     = false -> null
+      - source_security_group_id = "sg-009f803139a13340d" -> null
+      - to_port                  = 30081 -> null
+      - type                     = "ingress" -> null
+    }
+
+Plan: 0 to add, 0 to change, 4 to destroy.
+
+Changes to Outputs:
+  - alarm_name  = "acs730-final-prod-health" -> null
+  - instance_id = "i-07845c9d05bbe0111" -> null
+  - private_ip  = "172.31.1.64" -> null
+module.frontend.aws_security_group_rule.api_bridge: Destroying... [id=sgrule-2505219201]
+module.frontend.aws_cloudwatch_metric_alarm.health: Destroying... [id=acs730-final-prod-health]
+module.frontend.aws_cloudwatch_metric_alarm.health: Destruction complete after 0s
+module.frontend.aws_instance.frontend: Destroying... [id=i-07845c9d05bbe0111]
+module.frontend.aws_security_group_rule.api_bridge: Destruction complete after 1s
+module.frontend.aws_instance.frontend: Still destroying... [id=i-07845c9d05bbe0111, 10s elapsed]
+module.frontend.aws_instance.frontend: Still destroying... [id=i-07845c9d05bbe0111, 20s elapsed]
+module.frontend.aws_instance.frontend: Still destroying... [id=i-07845c9d05bbe0111, 30s elapsed]
+module.frontend.aws_instance.frontend: Still destroying... [id=i-07845c9d05bbe0111, 40s elapsed]
+module.frontend.aws_instance.frontend: Destruction complete after 40s
+module.frontend.aws_security_group.frontend: Destroying... [id=sg-009f803139a13340d]
+module.frontend.aws_security_group.frontend: Destruction complete after 1s
+
+Destroy complete! Resources: 4 destroyed.
