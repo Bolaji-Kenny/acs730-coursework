@@ -1,0 +1,26 @@
+[
+    {
+        "Name": "acs730-final-dev-health",
+        "Metric": "StatusCheckFailed",
+        "State": "OK",
+        "Dimensions": [
+            {
+                "Name": "InstanceId",
+                "Value": "i-0f59cfc9648ba48ab"
+            }
+        ],
+        "Threshold": 1.0
+    },
+    {
+        "Name": "acs730-final-prod-health",
+        "Metric": "StatusCheckFailed",
+        "State": "OK",
+        "Dimensions": [
+            {
+                "Name": "InstanceId",
+                "Value": "i-07845c9d05bbe0111"
+            }
+        ],
+        "Threshold": 1.0
+    }
+]
